@@ -2,7 +2,7 @@
 
 ## Overview
 
-The MultistepModel CLI provides a ready-to-use command-line model based on the recursive trajectory sampler. It wraps any scikit-learn regressor with residual bootstrapping to produce multi-step probabilistic forecasts, and exposes the workflow as `train-cmd` / `predict-cmd` CLI subcommands compatible with `chap evaluate2`.
+The MultistepModel CLI provides a ready-to-use command-line model based on the recursive trajectory sampler. It wraps any scikit-learn regressor with residual bootstrapping to produce multi-step probabilistic forecasts, and exposes the workflow as `train-cmd` / `predict-cmd` CLI subcommands compatible with `chap eval`.
 
 No async code or chapkit DataFrames are needed — the CLI model works entirely with pandas DataFrames and CSV files.
 
@@ -69,7 +69,7 @@ time_period,location,rainfall,mean_temperature
 
 ### Output Predictions
 
-The CLI writes predictions in wide format (`sample_0`, `sample_1`, ...) compatible with `chap evaluate2`:
+The CLI writes predictions in wide format (`sample_0`, `sample_1`, ...) compatible with `chap eval`:
 
 ```csv
 time_period,location,sample_0,sample_1,...,sample_199
@@ -224,17 +224,12 @@ print(predictions.head())
 - **No duplicates**: Each `(time_period, location)` combination must be unique.
 - **Numeric target**: The target column must contain numeric values.
 
-## Integration with `chap evaluate2`
+## Integration with `chap eval`
 
-The output format is directly compatible with CHAP's evaluation pipeline:
+The output format is directly compatible with CHAP's evaluation pipeline. With an `MLproject` file whose `train` and `predict` entry points call `train-cmd` and `predict-cmd`, `chap eval` runs both steps itself on each backtest split and scores the forecasts:
 
 ```bash
-# Train and predict
-python model.py train-cmd train.csv model.pkl
-python model.py predict-cmd model.pkl historic.csv future.csv predictions.csv
-
-# Evaluate
-chap evaluate2 --predictions predictions.csv --actuals actuals.csv
+chap eval --model-name /path/to/model --dataset-csv data.csv --output-file eval.nc
 ```
 
 ## Next Steps

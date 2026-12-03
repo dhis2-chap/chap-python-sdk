@@ -13,7 +13,7 @@ Utilities for creating command-line interfaces from model train/predict function
 
 - **DataFrame Support**: Currently supports pandas DataFrames only. Data is loaded using `pd.read_csv()`.
 - **Async Detection**: Automatically detects async functions using `asyncio.iscoroutinefunction()` and wraps them appropriately.
-- **Output Format**: Converts nested `samples` column to wide format (`sample_0`, `sample_1`, ...) for CHAP `evaluate2` compatibility.
+- **Output Format**: Converts nested `samples` column to wide format (`sample_0`, `sample_1`, ...) for CHAP `eval` compatibility.
 - **Advanced Use Cases**: For chapkit models with `run_info`/`geo` parameters or custom data loading, use a custom CLI with cyclopts directly (see `my-model/` example).
 
 ## Generated CLI Structure
