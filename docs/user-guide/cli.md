@@ -2,7 +2,7 @@
 
 ## Overview
 
-The `create_cli_app` function provides a simple way to create command-line interfaces for models that use pandas DataFrames and follow standard train/predict patterns. It automatically generates CLI commands with proper argument parsing, async/sync detection, and output formatting compatible with CHAP's `evaluate2` command.
+The `create_cli_app` function provides a simple way to create command-line interfaces for models that use pandas DataFrames and follow standard train/predict patterns. It automatically generates CLI commands with proper argument parsing, async/sync detection, and output formatting compatible with CHAP's `eval` command.
 
 ## When to Use create_cli_app
 
@@ -91,7 +91,7 @@ my-model predict-cmd <model.pkl> <historic.csv> <future.csv> <output.csv>
 
 ### Output Format Conversion
 
-The predictions are automatically converted to **wide format** for compatibility with CHAP's `evaluate2` command:
+The predictions are automatically converted to **wide format** for compatibility with CHAP's `eval` command:
 
 **Input** (nested samples column):
 ```python-nt
@@ -105,7 +105,7 @@ sample_0,sample_1,sample_2
 4,5,6
 ```
 
-This format allows `chap evaluate2` to compute proper quantile-based metrics.
+This format allows `chap eval` to compute proper quantile-based metrics.
 
 ## Async Function Support
 
@@ -274,4 +274,4 @@ python my_simple_model.py predict-cmd model.pkl train.csv future.csv predictions
 cat predictions.csv
 ```
 
-This produces predictions in wide format ready for `chap evaluate2`.
+This produces predictions in wide format ready for `chap eval`.

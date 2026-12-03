@@ -50,7 +50,7 @@ print(f"Validation: {'PASSED' if result.success else 'FAILED'}")
 This model can be used with CHAP via the `MLproject` file:
 
 ```bash
-chap evaluate --model-name /path/to/my-model --dataset-name ISIMIP_dengue_harmonized
+chap eval --model-name /path/to/my-model --dataset-csv https://raw.githubusercontent.com/dhis2-chap/chap-core/master/example_data/laos_subset.csv --output-file eval.nc
 ```
 
 ## Testing
